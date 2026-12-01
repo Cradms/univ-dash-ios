@@ -1,0 +1,25 @@
+name: UnivDash
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+targets:
+  UnivDash:
+    type: application
+    platform: iOS
+    sources:
+      - path: UnivDash
+    settings:
+      base:
+        INFOPLIST_FILE: UnivDash/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: cd.univ.dash.ios
+        PRODUCT_NAME: 控车大屏
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ENABLE_BITCODE: "NO"
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGNING_ALLOWED: "NO"

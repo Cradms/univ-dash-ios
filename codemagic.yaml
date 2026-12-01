@@ -1,0 +1,36 @@
+workflows:
+  univ-dash-ios-unsigned:
+    name: 控车大屏 iOS · 未签名 IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: 安装 XcodeGen
+        script: brew install xcodegen
+      - name: 生成工程
+        script: xcodegen generate
+      - name: 编译（不签名）
+        script: |
+          set +e
+          set -o pipefail
+          xcodebuild -project UnivDash.xcodeproj -scheme UnivDash -configuration Release \
+            -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tee /tmp/univ-dash-build.log | tail -40
+          rc=$?
+          echo "================ 编译错误汇总 ================"
+          grep -n "error:" /tmp/univ-dash-build.log | head -40
+          echo "=============================================="
+          exit $rc
+      - name: 打包 IPA
+        script: |
+          set -e
+          APP=$(find build -name "UnivDash.app" -type d | head -1)
+          test -n "$APP"
+          rm -rf Payload
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry UnivDash-unsigned.ipa Payload
+          ls -lh UnivDash-unsigned.ipa
+    artifacts:
+      - UnivDash-unsigned.ipa
