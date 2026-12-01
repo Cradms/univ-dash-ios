@@ -14,7 +14,7 @@ targets:
       base:
         INFOPLIST_FILE: UnivDash/Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: cd.univ.dash.ios
-        PRODUCT_NAME: 控车大屏
+        PRODUCT_NAME: UnivDash
         MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.0"
