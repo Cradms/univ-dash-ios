@@ -26,6 +26,8 @@
     <true/>
     <key>NSPhotoLibraryUsageDescription</key>
     <string>选择照片作为车辆首页的自定义背景</string>
+    <key>NSCameraUsageDescription</key>
+    <string>拍摄照片作为车辆首页的自定义背景</string>
     <key>NSAppTransportSecurity</key>
     <dict>
         <key>NSExceptionDomains</key>

@@ -59,11 +59,9 @@ struct DashboardWebView: UIViewRepresentable {
             // 高德导航、地图瓦片及其他外部链接交给系统处理，不打断本地控车页面。
             if let scheme = url.scheme?.lowercased(), scheme != "about", scheme != "blob" {
                 if scheme == "http" || scheme == "https" {
-                    if navigationAction.targetFrame == nil {
-                        decisionHandler(.cancel)
-                        webView.load(URLRequest(url: url))
-                        return
-                    }
+                    decisionHandler(.cancel)
+                    UIApplication.shared.open(url)
+                    return
                 } else {
                     decisionHandler(.cancel)
                     UIApplication.shared.open(url)
